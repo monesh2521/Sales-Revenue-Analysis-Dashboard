@@ -1,0 +1,33 @@
+Create a table named Sales from the imported worksheet. If Power BI names the table differently, replace 'Sales' in the formulas.
+
+Total Revenue = SUM(Sales[Sales])
+
+Total Profit = SUM(Sales[Profit])
+
+Total Orders = DISTINCTCOUNT(Sales[Order ID])
+
+Units Sold = SUM(Sales[Quantity])
+
+Average Order Value = DIVIDE([Total Revenue], [Total Orders], 0)
+
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue], 0)
+
+Total Discount = SUMX(Sales, Sales[Quantity] * Sales[Unit Price] * Sales[Discount])
+
+Previous Month Revenue =
+CALCULATE(
+    [Total Revenue],
+    DATEADD(Sales[Order Date], -1, MONTH)
+)
+
+Revenue Growth % =
+DIVIDE(
+    [Total Revenue] - [Previous Month Revenue],
+    [Previous Month Revenue],
+    0
+)
+
+Note:
+- Format Total Revenue, Total Profit, Average Order Value and Total Discount as Currency (₹).
+- Format Profit Margin % and Revenue Growth % as Percentage.
+- For time intelligence measures, create a proper Calendar table and mark it as the date table if you extend the report.
